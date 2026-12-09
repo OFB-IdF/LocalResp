@@ -6,7 +6,7 @@
 \usage{
 calc_cell_resp(
   surv_eff_cell_min,
-  cell_id = "CODE5KM",
+  cell_id = "cd_sig",
   grid,
   obs,
   cd_sp = "cd_ref",

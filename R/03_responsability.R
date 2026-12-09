@@ -93,3 +93,56 @@ plot_cell_rich <- function(obs, grid, cell_id = "cd_sig", cd_sp = "cd_ref", area
     ggplot2::scale_fill_viridis_b() +
     ggplot2::theme_void()
 }
+
+#' Plot heatmap of the species contributions to cells with highest responsibility
+#'
+#' @param cell_resp
+#' @inheritParams calc_surv_eff_sp
+#' @inheritParams calc_cell_resp
+#' @param top_cells
+#'
+#' @export
+#'
+plot_resp_contrib_sp <- function(cell_resp, cell_id = "cd_sig", species_name = "nom_valide", cd_status = "code_statut", top_cells = 10) {
+  cell_resp |>
+    sf::st_drop_geometry() |>
+    dplyr::group_by(.data[[cell_id]]) |>
+    dplyr::mutate(
+      resp_tot = sum(resp)
+    ) |>
+    dplyr::group_by(
+      .data[[species_name]], .data[[cd_status]], .data[[cell_id]]
+      ) |>
+    dplyr::mutate(
+      resp_rel_sp = 100 * resp / resp_tot
+    ) |>
+    dplyr::ungroup() |>
+    dplyr::filter(!is.na(resp_tot)) |>
+    dplyr::mutate(
+      cell_seq = .data[[cell_id]] |>
+        forcats::fct_reorder(resp_tot, .desc = TRUE) |>
+        as.numeric()
+    ) |>
+    dplyr::filter(cell_seq <= top_cells) |>
+    dplyr::mutate(
+      x = .data[[cell_id]],
+      species_label = .data[[species_name]] |>
+        paste0(" (", .data[[cd_status]], ")") |>
+        forcats::fct_reorder(resp_rel_sp)
+    ) |>
+    ggplot2::ggplot(
+      mapping = ggplot2::aes(
+        x = x,
+        y = species_label,
+        fill = resp_rel_sp
+        )
+    ) +
+    ggplot2::geom_tile() +
+    ggplot2::scale_fill_viridis_b() +
+    templatesOFB::theme_ofb()  +
+    ggplot2::theme(
+      axis.text.y = ggplot2::element_text(hjust = 0),
+      axis.ticks = ggplot2::element_blank(),
+      axis.line = ggplot2::element_blank()
+    )
+}

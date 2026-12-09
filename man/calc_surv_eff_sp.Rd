@@ -8,7 +8,7 @@ calc_surv_eff_sp(
   obs,
   cd_sp = "cd_ref",
   species_name = "nom_valide",
-  cell_id = "CODE5KM",
+  cell_id = "cd_sig",
   date = "date_debut"
 )
 }

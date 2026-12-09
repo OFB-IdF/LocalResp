@@ -4,7 +4,7 @@
 \alias{plot_cell_resp}
 \title{Plot the map with global grid cells responsibility}
 \usage{
-plot_cell_resp(cell_resp, cell_id = "CODE5KM", area)
+plot_cell_resp(cell_resp, cell_id = "cd_sig", area)
 }
 \arguments{
 \item{cell_resp}{Grid cell responsibilities as calculated by `calc_cell_resp`}

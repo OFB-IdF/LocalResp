@@ -7,7 +7,7 @@
 calc_surv_eff_cell(
   grid,
   obs,
-  cell_id = "CODE5KM",
+  cell_id = "cd_sig",
   obs_name = "observateurs",
   date = "date_debut",
   species_name = "nom_valide",

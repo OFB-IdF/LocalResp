@@ -4,7 +4,7 @@
 \alias{plot_cell_rich}
 \title{Plot grid cell richness}
 \usage{
-plot_cell_rich(obs, grid, cell_id = "CODE5KM", cd_sp = "cd_ref", area)
+plot_cell_rich(obs, grid, cell_id = "cd_sig", cd_sp = "cd_ref", area)
 }
 \arguments{
 \item{obs}{data frame. observations data imported with `import_geonat`}

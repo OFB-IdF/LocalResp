@@ -4,7 +4,7 @@
 \alias{plot_surv_eff_cell_map}
 \title{Plot the Map of grid cells with sufficient survey effort}
 \usage{
-plot_surv_eff_cell_map(surv_eff_cell_min, cell_id = "CODE5KM", area)
+plot_surv_eff_cell_map(surv_eff_cell_min, cell_id = "cd_sig", area)
 }
 \arguments{
 \item{surv_eff_cell_min}{Minimal survey effort as calculated with `calc_surv_eff_cell_min`}
