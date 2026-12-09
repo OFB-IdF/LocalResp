@@ -11,7 +11,7 @@ select_cells_included(grid, area, thres = 0.9)
 
 \item{area}{a sf object corresponding to the delimitation of the global study area}
 
-\item{thres}{a numerical value between 0 and 1 defining the proportion of the minimal part of a grid cell within the area to be included in analyses}
+\item{thres}{numerical. Number between 0 and 1 corresponding to the minimal part of the observation objects (length for LINESTRING objects, area for POLYGON objects) that must fell within a single grid cell to keep the observation}
 }
 \description{
 Selection of studied grid cells within an area

@@ -1,12 +1,6 @@
 #' Import data from a geonature export
 #'
-#' @param file_export character. Path to the (csv) export to be imported
-#' @param geom_name character. Name of the column with the textual WKT description of the entry geometry
-#' @param crs_import numerical. CRS code of the projection system used in imported data
-#' @param obs_id character. Name of the column containing the unique ID of each observation
-#' @inheritParams select_cells_included
-#' @param thres numerical. Number between 0 and 1 corresponding to the minimal part of the observation objects (length for LINESTRING objects, area for POLYGON objects) that must fell within a single grid cell to keep the observation
-#' @param status data frame. Table with the taxa status
+#' @inheritParams list_params
 #'
 #' @export
 import_geonat <- function(file_export, geom_name = "geometrie_wkt_4326", crs_import = 4326, obs_id = "id_synthese", cd_sp = "cd_ref", grid, thres = .75, status) {

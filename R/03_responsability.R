@@ -1,10 +1,6 @@
 #' Calculate grid cell responsibility
 #'
-#' @inheritParams plot_surv_eff_cell_min
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams select_cells_included
-#' @param cd_status character. Name of the column corresponding to species status
-#' @param normalize_resp_cell logical. Should the responsibility value be normalized by the maximum number of species in the area
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -50,9 +46,7 @@ calc_cell_resp <- function(surv_eff_cell_min, cell_id = "cd_sig", grid, obs, cd_
 
 #' Plot the map with global grid cells responsibility
 #'
-#' @param cell_resp Grid cell responsibilities as calculated by `calc_cell_resp`
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams select_cells_included
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -71,8 +65,7 @@ plot_cell_resp <- function(cell_resp, cell_id = "cd_sig", area) {
 
 #' Plot grid cell richness
 #'
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams select_cells_included
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -96,10 +89,7 @@ plot_cell_rich <- function(obs, grid, cell_id = "cd_sig", cd_sp = "cd_ref", area
 
 #' Plot heatmap of the species contributions to cells with highest responsibility
 #'
-#' @param cell_resp
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams calc_cell_resp
-#' @param top_cells
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -145,4 +135,36 @@ plot_resp_contrib_sp <- function(cell_resp, cell_id = "cd_sig", species_name = "
       axis.ticks = ggplot2::element_blank(),
       axis.line = ggplot2::element_blank()
     )
+}
+
+#' Plot species contribution to responsibility according to their status
+#'
+#' @inheritParams list_params
+#'
+#' @export
+#'
+plot_resp_contrib_status <- function(cell_resp, cd_status = "code_statut", cell_id = "cd_sig", species_name = "nom_valide") {
+  cell_resp |>
+    sf::st_drop_geometry() |>
+    dplyr::group_by(.data[[cell_id]]) |>
+    dplyr::mutate(
+      resp_tot = sum(resp)
+    ) |>
+    dplyr::group_by(
+      .data[[species_name]], .data[[cd_status]], .data[[cell_id]]
+    ) |>
+    dplyr::mutate(
+      status = .data[[cd_status]],
+      resp_rel_sp = 100 * resp / resp_tot
+    ) |>
+    dplyr::ungroup() |>
+    ggplot2::ggplot(
+      mapping = ggplot2::aes(
+        x = resp_rel_sp,
+        y = status
+      )
+    ) +
+    ggplot2::geom_jitter(color = "darkgrey", height = .25, width = 0) +
+    ggplot2::geom_boxplot(alpha = 0, outliers = FALSE) +
+    templatesOFB::theme_ofb()
 }

@@ -13,13 +13,15 @@ plot_resp_contrib_sp(
 )
 }
 \arguments{
+\item{cell_resp}{Grid cell responsibilities as calculated by `calc_cell_resp`}
+
 \item{cell_id}{character. name of the column corresponding to the unique cell grid ID}
 
 \item{species_name}{character. name of the column corresponding to the species name}
 
 \item{cd_status}{character. Name of the column corresponding to species status}
 
-\item{top_cells}{}
+\item{top_cells}{numeric. Number of cells with the highest global responsibility to consider}
 }
 \description{
 Plot heatmap of the species contributions to cells with highest responsibility

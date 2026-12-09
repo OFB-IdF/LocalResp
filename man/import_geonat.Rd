@@ -24,6 +24,8 @@ import_geonat(
 
 \item{obs_id}{character. Name of the column containing the unique ID of each observation}
 
+\item{cd_sp}{character. name of the column corresponding to the unique taxa ID}
+
 \item{grid}{a sf object corresponding to the cell grid used for the analyses}
 
 \item{thres}{numerical. Number between 0 and 1 corresponding to the minimal part of the observation objects (length for LINESTRING objects, area for POLYGON objects) that must fell within a single grid cell to keep the observation}

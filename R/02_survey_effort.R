@@ -1,10 +1,6 @@
 #' Calculate species survey effort
 #'
-#' @param obs data frame. observations data imported with `import_geonat`
-#' @param cd_sp character. name of the column corresponding to the unique taxa ID
-#' @param species_name character. name of the column corresponding to the species name
-#' @param cell_id character. name of the column corresponding to the unique cell grid ID
-#' @param date character. name of the column corresponding to observation date
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -22,10 +18,7 @@ calc_surv_eff_sp <- function(obs, cd_sp = "cd_ref", species_name = "nom_valide",
 
 #' Calculate cell survey effort
 #'
-#' @param obs_name character. name of the column with observer names
-#' @param separate_observers logical. If several observers are given, separated by ',', should they be considered separately
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams select_cells_included
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -79,9 +72,7 @@ calc_surv_eff_cell <- function(grid, obs, cell_id = "cd_sig",
 
 #' Calculate minimal survey effort
 #'
-#' @param eff data frame. survey effort as calculated by `calc_surv_eff_cell`
-#' @param richness_p numerical value between 0 and 1. Target percentile of the richness distribution corresponding to a minimal survey effort
-#' @param eff_types character vector. Types of effort to be considered among 'observers', 'days', 'obs_days' i.e. combination of observer x day, 'years'.
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -110,8 +101,7 @@ calc_surv_eff_cell_min <- function(eff, richness_p = .25, eff_types = c("observe
 
 #' Plot minimal survey effort
 #'
-#' @param surv_eff_cell_min Minimal survey effort as calculated with `calc_surv_eff_cell_min`
-#' @param species_label character. Text to be displayed on the graph corresponding to the target richness
+#' @inheritParams list_params
 #'
 #' @export
 #'
@@ -150,9 +140,7 @@ plot_surv_eff_cell_min <- function(surv_eff_cell_min, species_label = "espèces"
 
 #' Plot the Map of grid cells with sufficient survey effort
 #'
-#' @inheritParams plot_surv_eff_cell_min
-#' @inheritParams calc_surv_eff_sp
-#' @inheritParams select_cells_included
+#' @inheritParams list_params
 #'
 #' @export
 #'

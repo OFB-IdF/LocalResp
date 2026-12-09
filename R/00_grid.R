@@ -1,8 +1,6 @@
 #' Selection of studied grid cells within an area
 #'
-#' @param grid a sf object corresponding to the cell grid used for the analyses
-#' @param area a sf object corresponding to the delimitation of the global study area
-#' @param thres a numerical value between 0 and 1 defining the proportion of the minimal part of a grid cell within the area to be included in analyses
+#' @inheritParams list_params
 #'
 #' @export
 select_cells_included <- function(grid, area, thres = .9) {
