@@ -9,7 +9,8 @@ plot_resp_contrib_sp(
   cell_id = "cd_sig",
   species_name = "nom_valide",
   cd_status = "code_statut",
-  top_cells = 10
+  top_cells = 10,
+  top_species = 20
 )
 }
 \arguments{
@@ -22,6 +23,8 @@ plot_resp_contrib_sp(
 \item{cd_status}{character. Name of the column corresponding to species status}
 
 \item{top_cells}{numeric. Number of cells with the highest global responsibility to consider}
+
+\item{top_species}{numeric. Number of species with the highest contribution to responsibility to consider}
 }
 \description{
 Plot heatmap of the species contributions to cells with highest responsibility

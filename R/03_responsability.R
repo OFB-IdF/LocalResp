@@ -93,7 +93,7 @@ plot_cell_rich <- function(obs, grid, cell_id = "cd_sig", cd_sp = "cd_ref", area
 #'
 #' @export
 #'
-plot_resp_contrib_sp <- function(cell_resp, cell_id = "cd_sig", species_name = "nom_valide", cd_status = "code_statut", top_cells = 10) {
+plot_resp_contrib_sp <- function(cell_resp, cell_id = "cd_sig", species_name = "nom_valide", cd_status = "code_statut", top_cells = 10, top_species = 20) {
   cell_resp |>
     sf::st_drop_geometry() |>
     dplyr::group_by(.data[[cell_id]]) |>
@@ -114,6 +114,12 @@ plot_resp_contrib_sp <- function(cell_resp, cell_id = "cd_sig", species_name = "
         as.numeric()
     ) |>
     dplyr::filter(cell_seq <= top_cells) |>
+    dplyr::mutate(
+      sp_seq = .data[[species_name]] |>
+        forcats::fct_reorder(resp_rel_sp, .desc = TRUE) |>
+        as.numeric()
+    ) |>
+    dplyr::filter(sp_seq <= top_species) |>
     dplyr::mutate(
       x = .data[[cell_id]],
       species_label = .data[[species_name]] |>

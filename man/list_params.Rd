@@ -51,6 +51,8 @@
 \item{cell_resp}{Grid cell responsibilities as calculated by `calc_cell_resp`}
 
 \item{top_cells}{numeric. Number of cells with the highest global responsibility to consider}
+
+\item{top_species}{numeric. Number of species with the highest contribution to responsibility to consider}
 }
 \description{
 Package params definitions

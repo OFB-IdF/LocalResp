@@ -25,6 +25,7 @@
 #' @param normalize_resp_cell logical. Should the responsibility value be normalized by the maximum number of species in the area
 #' @param cell_resp Grid cell responsibilities as calculated by `calc_cell_resp`
 #' @param top_cells numeric. Number of cells with the highest global responsibility to consider
+#' @param top_species numeric. Number of species with the highest contribution to responsibility to consider
 #'
 #' @name list_params
 #'
