@@ -17,7 +17,14 @@ import_geonat <- function(file_export, geom_name = "geometrie_wkt_4326", crs_imp
     sf::st_make_valid() |>
     dplyr::mutate(geom_type = sf::st_geometry_type(geom))
 
-  message("\n\nThe following observations were discarded du to geometry issues (invalid or too complex)\n", obs_id, ": ", paste0(obs |> dplyr::filter(!sf::st_is_valid(geom) | geom_type == "GEOMETRYCOLLECTION") |> dplyr::pull(!!obs_id) |> unique(), collapse = ", "))
+  excluded <- obs |>
+    dplyr::filter(!sf::st_is_valid(geom) | geom_type == "GEOMETRYCOLLECTION") |>
+    sf::st_drop_geometry()
+  excluded |>
+    vroom::vroom_write(
+      file = "obs_excluded.csv", delim = ";"
+    )
+  message("\n\n", nrow(excluded), " observations were discarded du to geometry issues (invalid or too complex): see obs_excluded.csv file\n")
 
   obs <- obs |>
     dplyr::filter(sf::st_is_valid(geom)) |>
