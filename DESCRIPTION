@@ -1,11 +1,9 @@
 Type: Package
 Package: LocalResp
-Title: What the Package Does (Title Case)
-Version: 0.1.0
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line) Use four
-    spaces when indenting paragraphs within the Description.
+Title: Calculate and represent local responsibility based on species distribution
+Version: 2026.12
+Author@R: person("Cédric", "Mondy", email = "cedric.mondy@ofb.gouv.fr", role = c("aut", "cre"))
+Description: This package provides functions to calculate and visually represent various aspects of local responsibility: i.e. importance of spatial units such as grid cells within a given area considering the presence of observed species.
 License: What license is it under?
 Imports: 
     dplyr,
