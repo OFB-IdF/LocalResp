@@ -40,7 +40,8 @@ calc_cell_resp <- function(surv_eff_cell_min, cell_id = "cd_sig", grid, obs, cd_
     dplyr::group_by(.data[[cell_id]]) |>
     dplyr::mutate(
       resp_cell = sum(resp) / ifelse(normalize_resp_cell, unique(S_area), 1)
-    )
+    ) |>
+    dplyr::ungroup()
 
 }
 
@@ -173,4 +174,51 @@ plot_resp_contrib_status <- function(cell_resp, cd_status = "code_statut", cell_
     ggplot2::geom_jitter(color = "darkgrey", height = .25, width = 0) +
     ggplot2::geom_boxplot(alpha = 0, outliers = FALSE) +
     templatesOFB::theme_ofb()
+}
+
+#' Plot species rarity
+#'
+#' @inheritParams list_params
+#'
+#' @export
+#'
+plot_resp_sp <- function(cell_resp, cd_sp = "cd_ref", species_name = "nom_valide", cd_status = "code_statut") {
+  cell_resp |>
+    sf::st_drop_geometry() |>
+    dplyr::distinct(
+      .data[[cd_sp]], .data[[species_name]],
+      .data[[cd_status]], resp
+      ) |>
+    tidyr::drop_na() |>
+    dplyr::mutate(
+      nom_valide = .data[[species_name]] |>
+        forcats::fct_reorder(resp),
+      code_statut = .data[[cd_status]]
+    ) |>
+    ggplot2::ggplot(
+      mapping = ggplot2::aes(
+        x = resp,
+        y = nom_valide,
+        fill = code_statut
+      )
+    ) +
+    ggplot2::geom_col() +
+    templatesOFB::theme_ofb() +
+    ggplot2::scale_fill_manual(
+      values = c(
+        LC = "#75BA4B",
+        NT = "#FBF2CC",
+        VU = "#FFEE00",
+        EN = "#FCBE00",
+        CR = "#D40104"
+      )
+    ) +
+    ggplot2::guides(
+      fill = ggplot2::guide_legend(reverse = TRUE)
+      ) +
+    ggplot2::labs(
+      x = "species rarity",
+      y = ""
+    ) +
+    ggplot2::theme(axis.text.y = ggplot2::element_text(hjust = 0))
 }
