@@ -64,6 +64,7 @@ plot_cell_resp <- function(cell_resp, cell_id = "cd_sig", area) {
     ggplot2::theme_void()
 }
 
+
 #' Plot grid cell richness
 #'
 #' @inheritParams list_params
@@ -86,6 +87,34 @@ plot_cell_rich <- function(obs, grid, cell_id = "cd_sig", cd_sp = "cd_ref", area
     ) +
     ggplot2::scale_fill_viridis_b() +
     ggplot2::theme_void()
+}
+
+#' plot species distribution over richness or responsibility maps
+#'
+#' @inheritParams list_params
+#'
+#' @export
+#'
+plot_species_map <- function(obs, taxa, species_name = "nom_valide", grid, cell_resp, cell_id = "cd_sig", cd_sp = "cd_ref", area, symb_size = 1.5, background = "responsibility") {
+  if (background == "richness") {
+    bg <- plot_cell_rich(obs, grid, cell_id, cd_sp, area)
+  } else {
+    bg <- plot_cell_resp(cell_resp, cell_id = "cd_sig", area)
+  }
+
+  bg +
+    ggplot2::geom_sf(
+      data = obs |>
+        dplyr::filter(
+          stringr::str_detect(
+            .data[[species_name]],
+            pattern = taxa
+          )
+        ) |>
+        sf::st_centroid(),
+      size = symb_size
+    ) +
+    ggplot2::labs(title = taxa)
 }
 
 #' Plot heatmap of the species contributions to cells with highest responsibility
@@ -222,3 +251,4 @@ plot_resp_sp <- function(cell_resp, cd_sp = "cd_ref", species_name = "nom_valide
     ) +
     ggplot2::theme(axis.text.y = ggplot2::element_text(hjust = 0))
 }
+
